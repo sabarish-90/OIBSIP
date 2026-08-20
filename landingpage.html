@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pulse - Your workout , rebuilt</title>
+    <style>
+        :root {
+            --bg-dark: #f7f7f9;
+            --bg-card: #ffffff;
+            --accent: #4c8c4a;
+            --text-light: #1a1a1f;
+            --text-muted: #5c5c66;
+        }
+    *{box-sizing: border-box;margin:0; padding: 0;}
+    body {
+        background: var(--bg-dark);
+        color:var(--text-light);
+        font-family:'segoe ui',arial,san-serif;
+        line-height:1.6;
+    }
+    h1,h2,h3{
+        font-weight:700;
+    }
+    a{text-decoration:none; color:inherit;}
+
+    header{
+        position:sticky;
+        top:0;
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        padding:20px 8%;
+        background:rgba(14,14,17,0.9);
+        background:color-mix(in srgb, var(--bg-dark) 85%, transparent);
+        backdrop-filter:blur(6px);
+        z-index:100;
+    }
+    .logo{
+        font-size:1.5rem;
+        font-weight:800;
+        letter-spacing:1px;
+    }
+    .logo span{color:var(--accent);}
+    nav ul{
+        list-style:none;
+        display:flex;
+        gap:32px;
+    }
+    nav a{
+        font-size:0.95rem;
+        color:var(--text-muted);
+        transition:color 0.2s;
+    }
+    nav a :hover {color:var(--text-light);}
+    .hero{
+        text-align:center;
+        padding:120px 8% 100px;
+    }
+    .hero h1{
+        font-size:clamp(3rem,5vw,5rem);
+        max-width:800px;
+        margin:0 auto 20px;
+    }
+    .hero h1 span{color:var(--accent);}
+
+    .hero p{
+        color:var(--text-muted);
+        max-width:520px;
+        margin:0 auto 36px;
+        font-size:1.05rem;
+    }
+    .btn-primary {
+        display:inline-block;
+        background:var(--accent);
+        color:#0e0e11;
+        font-weight:700;
+        padding:14px 34px;
+        border-radius:999px;
+        transition:transform 0.2s,box-shadow 0.2s;
+    }
+    .btn-primary:hover{
+        transform:translateY(-2px);
+        box-shadow:0 8px 24px rgba(166,255,0,0.25);
+    }
+    section{padding:80px 8%}
+    .section-title{
+        text-align:center;
+        font-size:2rem;
+        margin-bottom:50px;
+    }
+    .features-grid{
+        display:grid;
+        grid-template-columns:repeat(3,1fr);
+        gap:28px;
+    }
+    .feature-card{
+        background:var(--bg-card);
+        border-radius:16px;
+        padding:32px 26px;
+        border:1px solid #232329 ;
+    }
+    .feature-card.icon{
+        font-size:2rem;
+        margin-bottom:16px;
+    }
+    .feature-card h3 {margin-bottom:10px; font-size:1.15rem;}
+    .feature-card p {color:var(--text-muted); font-size:0.95rem;}
+    .testimonial{
+        background:var(--bg-card);
+    }
+    .testimonial-grid{
+        display:grid;
+        grid-template-columns:repeat(2,1fr);
+        gap:24px;
+    }
+    .testimonial-card{
+        background:var(--bg-dark);
+        border-radius:16px;
+        padding:28px;
+        border:1px solid #232329;
+    }
+    .testimonial-card p.quote{
+        font-style:italic;
+        color:var(--text-light);
+        margin-bottom:16px;
+    }
+    .testimonial-card .author{
+        color:var(--accent);
+        font-weight:700;
+        font-size:0.9 rem;
+    }
+    footer{
+        padding:50px 8%;
+        border-top:1px solid #232329;
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        flex-wrap:wrap;
+        gap:20px;
+    }
+    footer .logo{font-size:1.2rem;}
+    .footer-links{
+        display:flex;
+        gap:24px;
+        list-style:none;
+    }
+    .footer-link a{
+        color:var(--text-muted);
+        font-size:0.9rem;
+    }
+    .footer-link a:hover{color :var(--accent);}
+    @media(max-width:768px){
+        nav ul{display:none;}
+        .features-grid{grid-template-columns:1fr;}
+        .testimonial-grid{grid-template-columns:1fr;}
+        footer{flex-direction:column; text-align:center;}
+    }
+    </style>
+</head>
+<body>
+  <header>
+    <div class="logo">P U L S E</div>
+    <nav>
+        <ul>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#testimonials">Testimonials</a></li>
+            <li><a href="#footer">Contact</a></li>
+        </ul>
+    </nav> 
+ </header>
+ <section class="hero">
+    <h1>Your workout,<span>rebuilt</span> around your schedule</h1>
+    <p>Pulse builds AI-powered training plans that adapt to your time,your goals,and your energy - so you actually stick with it.</p>
+    <a href="#" class="btn-primary">Try Pulse Free</a>
+ </section>
+ <section id="features">
+    <h2 class="section-title">Why people stick with pulse</h2>
+    <div class="features-grid">
+        <div class="feature-card">
+            <div class="icon">🏋️</div>
+            <h3>AI Workout Plans</h3>
+            <p>Plans that adjust in real time based on your progress,recovery, and available equipment.</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon">📊</div>
+            <h3>Progress Tracking</h3>
+            <p> Visual dashboard that show strength gains, consistency streak, and personal records.</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon">⏱️</div>
+            <h3>Built For Busy Schedules</h3>
+            <p>Tell pulse how much time you have - it rebuilds your session on the spot, no wasted sets.</p>
+        </div>
+    </div>
+ </section>
+ <section id="testimonials" class="testimonials">
+    <h2 class="section-title">What Our Users Say</h2>
+    <div class="testimonial-grid">
+        <div class="testimonial-card">
+            <p class="quote">"I've tried five fitness apps. pulse is the only one that actually adapts when my week gets busy."</p>
+            <p class="author">- Jane Doe.</p>
+        </div>
+        <div class="testimonial-card">
+            <p class="quote">"The progress tracking feature helps me stay accountable and see improvements over time."</p>
+            <p class="author">- John Smith</p>
+        </div>
+    </div>
+ </section>
+ <footer id="footer">
+    <div class="logo">PULSE<span style="color:var(--accent)">.</span></div>
+    <ul class="footer-links">
+        <li class="footer-link"><a href="#">Instagram</a></li>
+        <li class="footer-link"><a href="#">Twitter</a></li>
+        <li class="footer-link"><a href="#">Contact us</a></li>
+    </ul>
+</footer>
+</body>
+</html>
