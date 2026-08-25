@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sabarish T | Web Developer</title>
+  
+  <!-- Typography: Plus Jakarta Sans via Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* CSS Variables & Design Tokens */
+    :root {
+      --bg-main: #090d16;
+      --bg-surface: rgba(22, 30, 46, 0.6);
+      --bg-surface-hover: rgba(30, 41, 64, 0.8);
+      --accent-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-glow: rgba(255, 255, 255, 0.1);
+      --font-family: 'Plus Jakarta Sans', sans-serif;
+      --radius-lg: 20px;
+      --radius-md: 12px;
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-family);
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(99, 102, 241, 0.15) 0%, transparent 40%),
+        radial-gradient(circle at 85% 85%, rgba(236, 72, 153, 0.12) 0%, transparent 40%);
+    }
+
+    /* Navigation Header */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(9, 13, 22, 0.8);
+      backdrop-filter: blur(12px);
+      z-index: 1000;
+      border-bottom: 1px solid var(--border-glow);
+    }
+
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 1.5rem;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 800;
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--text-main);
+    }
+
+    /* Shared Layouts */
+    section {
+      padding: 7rem 1.5rem 3rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-size: 2.25rem;
+      font-weight: 800;
+      margin-bottom: 2.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    /* Hero Section */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 3rem;
+    }
+
+    .hero-text {
+      max-width: 600px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(99, 102, 241, 0.1);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      color: #818cf8;
+      padding: 0.4rem 1rem;
+      border-radius: 99px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-text h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+
+    .gradient-text {
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-text p {
+      color: var(--text-muted);
+      font-size: 1.15rem;
+      margin-bottom: 2rem;
+    }
+
+    .avatar-wrapper {
+      position: relative;
+    }
+
+    .avatar-wrapper::before {
+      content: '';
+      position: absolute;
+      inset: -10px;
+      background: var(--accent-gradient);
+      border-radius: 50%;
+      filter: blur(25px);
+      opacity: 0.4;
+      z-index: -1;
+    }
+
+    .avatar {
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: var(--bg-surface);
+      border: 2px solid var(--border-glow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .avatar-placeholder {
+      font-size: 4rem;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    /* About Section */
+    .about-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-glow);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      backdrop-filter: blur(10px);
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      line-height: 1.8;
+    }
+
+    /* Skills Grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .skill-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-glow);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .skill-card:hover {
+      background: var(--bg-surface-hover);
+      transform: translateY(-4px);
+      border-color: rgba(99, 102, 241, 0.4);
+    }
+
+    .skill-icon {
+      color: #818cf8;
+    }
+
+    /* Projects Section */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+    }
+
+    .project-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-glow);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: var(--transition);
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(236, 72, 153, 0.4);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .project-card h3 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .project-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: var(--transition);
+    }
+
+    .btn-link:hover {
+      color: #ec4899;
+    }
+
+    /* Contact Section */
+    .contact-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-glow);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      max-width: 600px;
+    }
+
+    .contact-info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 1.05rem;
+      font-weight: 500;
+      padding: 1rem;
+      border-radius: var(--radius-md);
+      background: rgba(9, 13, 22, 0.4);
+      border: 1px solid var(--border-glow);
+      transition: var(--transition);
+    }
+
+    .contact-item:hover {
+      background: var(--bg-surface-hover);
+      color: var(--text-main);
+      border-color: rgba(99, 102, 241, 0.4);
+      transform: translateX(5px);
+    }
+
+    .contact-icon {
+      color: #818cf8;
+      flex-shrink: 0;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      #hero {
+        flex-direction: column-reverse;
+        justify-content: center;
+        text-align: center;
+        padding-top: 8rem;
+      }
+
+      .hero-text h1 {
+        font-size: 2.5rem;
+      }
+
+      .avatar {
+        width: 200px;
+        height: 200px;
+      }
+
+      .nav-links {
+        gap: 1rem;
+        font-size: 0.85rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <div class="nav-container">
+    <a href="#hero" class="logo">P  O  R  T  F  O  L  I  O</a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="hero">
+    <div class="hero-text">
+      <div class="badge">
+        <i data-lucide="sparkles" size="14"></i> Open to opportunities
+      </div>
+      <h1>Hi, I'm <span class="gradient-text">Sabarish T</span></h1>
+      <p>A passionate Web Developer focused on building clean, responsive, and user-friendly web interfaces using modern front-end tools.</p>
+    </div>
+    <div class="avatar-wrapper">
+      <div class="avatar">
+        <!-- PROFILE PHOTO PLACEHOLDER: Replace "your-photo.jpg" with your image URL/path -->
+        <!-- <img src="your-photo.jpg" alt="Sabarish T"> -->
+        <span class="avatar-placeholder">ST</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about">
+    <h2 class="section-title">About Me</h2>
+    <div class="about-card">
+      I am a web developer with a strong foundation in building interactive, responsive web applications. I specialize in turning ideas into clean visual designs and structured code using HTML, CSS, Bootstrap, and JavaScript. I enjoy solving front-end problems, optimizing web interfaces for mobile responsiveness, and continuously learning new web technologies to craft smooth digital experiences.
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills">
+    <h2 class="section-title">Technical Skills</h2>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <i data-lucide="code" class="skill-icon"></i> HTML5
+      </div>
+      <div class="skill-card">
+        <i data-lucide="palette" class="skill-icon"></i> CSS3
+      </div>
+      <div class="skill-card">
+        <i data-lucide="layout-template" class="skill-icon"></i> Bootstrap
+      </div>
+      <div class="skill-card">
+        <i data-lucide="file-json" class="skill-icon"></i> JavaScript
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects">
+    <h2 class="section-title">Featured Projects</h2>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div>
+          <h3>Responsive Landing Page</h3>
+          <p>A modern, high-converting product landing page designed with semantic HTML5, custom CSS styling, and Bootstrap for smooth cross-device responsiveness.</p>
+        </div>
+        <!-- GITHUB LINK PLACEHOLDER: Replace "https://github.com/your-username/landing-page" -->
+        <a href="https://github.com/sabarish-90/OIBSIP" target="_blank" class="btn-link">
+          Source Code <i data-lucide="arrow-up-right" size="16"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <h2 class="section-title">Get in Touch</h2>
+    <div class="contact-card">
+      <div class="contact-info-list">
+        <!-- Email -->
+        <a href="mailto:sabarishthekkutt@gmail.com" class="contact-item">
+          <i data-lucide="mail" class="contact-icon"></i>
+          <span>sabarishthekkutt@gmail.com</span>
+        </a>
+
+        <!-- Phone Number Placeholder -->
+        <!-- Replace "+1234567890" and "+1 (234) 567-890" with your actual phone number -->
+        <a href="tel:+91 0000000000" class="contact-item">
+          <i data-lucide="phone" class="contact-icon"></i>
+          <span>+91 0000000000</span>
+        </a>
+
+        <!-- GitHub Link Placeholder -->
+        <!-- Replace "https://github.com/your-username" with your actual GitHub profile link -->
+        <a href="https://github.com/sabarish-90/OIBSIP" target="_blank" class="contact-item">
+          <i data-lucide="github" class="contact-icon"></i>
+          <span>GitHub Profile</span>
+        </a>
+
+        <!-- LinkedIn Link Placeholder -->
+        <!-- Replace "https://linkedin.com/in/your-profile" with your actual LinkedIn profile link -->
+        <a href="https://www.linkedin.com/in/sabarish-t-868a83332?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" class="contact-item">
+          <i data-lucide="linkedin" class="contact-icon"></i>
+          <span>LinkedIn Profile</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+  </script>
+</body>
+</html>
